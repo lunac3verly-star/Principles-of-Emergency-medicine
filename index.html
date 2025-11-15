@@ -1,0 +1,2691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Principles of Emergency Medicine — Section 1: Approach to the Emergency Patient</title>
+
+  <!--
+    Principles of Emergency Medicine — Section 1: Approach to the Emergency Patient
+    Modern, clean, accessible layout using light indigo and purple color scheme.
+    Responsive, mobile-first, with collapsible panels, hover effects, smooth animations,
+    and a teaching-friendly card interface.
+  -->
+
+  <style>
+    :root {
+      /* Core color system (light indigo & purple) */
+      --indigo-50: #eef2ff;
+      --indigo-100: #e0e7ff;
+      --indigo-200: #c7d2fe;
+      --indigo-300: #a5b4fc;
+      --indigo-400: #818cf8;
+      --indigo-500: #6366f1; /* primary indigo */
+      --indigo-600: #4f46e5;
+      --indigo-700: #4338ca;
+      --indigo-800: #3730a3;
+      --indigo-900: #312e81;
+
+      --purple-50: #f5f3ff;
+      --purple-100: #ede9fe;
+      --purple-200: #ddd6fe;
+      --purple-300: #c4b5fd;
+      --purple-400: #a78bfa;
+      --purple-500: #8b5cf6; /* primary purple */
+      --purple-600: #7c3aed;
+      --purple-700: #6d28d9;
+      --purple-800: #5b21b6;
+      --purple-900: #4c1d95;
+
+      --bg: #fbfbfe;
+      --text: #161827;
+      --muted: #5b6073;
+      --border: rgba(99, 102, 241, 0.25);
+      --focus: #7c3aed;
+
+      --card-bg: #ffffff;
+      --card-shadow: 0 8px 30px rgba(67, 56, 202, 0.12);
+      --card-shadow-hover: 0 12px 38px rgba(67, 56, 202, 0.20);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+
+      --max-width: 1120px;
+
+      --ring: 0 0 0 4px rgba(124, 58, 237, 0.2);
+
+      /* Gradient bases */
+      --grad-1: linear-gradient(135deg, var(--indigo-50), var(--purple-50));
+      --grad-2: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(139, 92, 246, 0.12));
+      --grad-hero: radial-gradient(1200px 800px at 20% -10%, rgba(99, 102, 241, 0.18) 0%, rgba(99, 102, 241, 0.05) 28%, rgba(139, 92, 246, 0.08) 45%, rgba(139, 92, 246, 0.02) 70%, transparent 100%);
+
+      /* Typography */
+      --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+      --line-height: 1.6;
+    }
+
+    /* Base Reset & Accessibility */
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: var(--line-height);
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    img, svg {
+      display: inline-block;
+    }
+    a {
+      color: var(--indigo-600);
+      text-decoration: none;
+    }
+    a:focus-visible,
+    button:focus-visible,
+    [role="button"]:focus-visible,
+    summary:focus-visible {
+      outline: none;
+      box-shadow: var(--ring);
+      border-radius: 10px;
+    }
+
+    /* Layout */
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        var(--grad-hero),
+        var(--grad-1);
+    }
+
+    /* Header */
+    .header {
+      position: relative;
+      padding: 64px 24px 32px;
+      overflow: hidden;
+    }
+    .header::before {
+      /* soft texture overlay */
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(1200px 800px at 85% 0%, rgba(139, 92, 246, 0.15) 0%, transparent 60%),
+        radial-gradient(900px 600px at 20% 10%, rgba(99, 102, 241, 0.12) 0%, transparent 60%);
+      pointer-events: none;
+      opacity: 0.9;
+    }
+    .header-inner {
+      position: relative;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+   .icon-badge {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, var(--indigo-100), var(--purple-100));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.4),
+    0 12px 28px rgba(99, 102, 241, 0.18);
+
+  display: grid;
+  place-items: center;
+
+  /* Icon mask */
+  -webkit-mask: url("https://i.postimg.cc/DSqM4Y2C/Heart.png") no-repeat center / 40%;
+          mask: url("https://i.postimg.cc/DSqM4Y2C/Heart.png") no-repeat center / 40%;
+
+  background-color: currentColor; /* makes the icon follow text color */
+}
+
+    }
+    .icon-badge svg {
+      width: 40px;
+      height: 40px;
+      color: var(--indigo-600);
+    }
+
+    .title-block {
+      display: grid;
+      gap: 6px;
+    }
+    .title-block h1 {
+      margin: 0;
+      font-size: clamp(28px, 4.5vw, 44px);
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      color: var(--indigo-800);
+    }
+    .title-block p {
+      margin: 0;
+      font-size: clamp(16px, 2.6vw, 20px);
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--indigo-700);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      box-shadow: 0 6px 18px rgba(67, 56, 202, 0.10);
+    }
+    .button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(67, 56, 202, 0.14);
+      background: var(--indigo-50);
+    }
+    .button.primary {
+      background: linear-gradient(145deg, var(--indigo-500), var(--purple-500));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.25);
+    }
+    .button.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(99, 102, 241, 0.30);
+      filter: brightness(1.03);
+    }
+    .button svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Main content container */
+    .content {
+      position: relative;
+      padding: 20px 24px 48px;
+    }
+    .content-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    /* Section grid */
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    @media (min-width: 680px) {
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (min-width: 980px) {
+      .cards {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+      isolation: isolate;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--card-shadow-hover);
+      border-color: rgba(99, 102, 241, 0.35);
+    }
+
+    .card-header {
+      position: relative;
+      padding: 18px 18px 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background:
+        linear-gradient(180deg, rgba(99, 102, 241, 0.08), transparent 55%);
+    }
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--indigo-100), var(--purple-100));
+      display: grid;
+      place-items: center;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.4),
+        0 6px 14px rgba(99, 102, 241, 0.16);
+    }
+    .card-icon svg {
+      width: 24px;
+      height: 24px;
+      color: var(--indigo-700);
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--indigo-800);
+      letter-spacing: -0.01em;
+    }
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: -2px;
+    }
+
+    .card-body {
+      padding: 16px 18px 18px 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    /* Key concepts box */
+    .key-box {
+      border: 1px dashed rgba(99, 102, 241, 0.35);
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(99, 102, 241, 0.06), rgba(139, 92, 246, 0.06));
+      padding: 12px 14px;
+    }
+    .key-box h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      color: var(--indigo-800);
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+    .key-box ul {
+      margin: 0;
+      padding: 0 0 0 18px;
+    }
+    .key-box li {
+      margin: 6px 0;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    /* Highlighted text badge */
+    .highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: linear-gradient(145deg, var(--indigo-200), var(--purple-200));
+      color: #2c2e44;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border: 1px solid rgba(99, 102, 241, 0.30);
+      box-shadow: 0 6px 18px rgba(67, 56, 202, 0.10);
+    }
+    .highlight svg {
+      width: 16px;
+      height: 16px;
+      color: var(--indigo-700);
+    }
+
+    /* Bullet list */
+    .bullets {
+      margin: 0;
+      padding: 0 0 0 18px;
+    }
+    .bullets li {
+      margin: 8px 0;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    /* Collapsible sections (details/summary) */
+    details {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+    details[open] {
+      box-shadow: 0 8px 26px rgba(67, 56, 202, 0.14);
+      border-color: rgba(99, 102, 241, 0.40);
+    }
+    details summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      color: var(--indigo-800);
+      user-select: none;
+    }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    .summary-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, var(--indigo-100), var(--purple-100));
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+    .summary-icon svg {
+      width: 16px;
+      height: 16px;
+      color: var(--indigo-700);
+    }
+    .details-body {
+      padding: 8px 14px 16px 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    /* FAQ accordion */
+    .faq {
+      margin-top: 28px;
+      display: grid;
+      gap: 14px;
+    }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(67, 56, 202, 0.12);
+      overflow: hidden;
+    }
+    .faq-item summary {
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      color: var(--indigo-800);
+      cursor: pointer;
+    }
+    .faq-item summary .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, var(--indigo-100), var(--purple-100));
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+    .faq-item summary .faq-icon svg {
+      width: 16px;
+      height: 16px;
+      color: var(--indigo-700);
+    }
+    .faq-item .faq-content {
+      padding: 10px 16px 18px 16px;
+      color: var(--text);
+    }
+
+    /* Soft divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(99, 102, 241, 0.18), transparent);
+      margin: 18px 0;
+    }
+
+    /* Section header */
+    .section-header {
+      margin-top: 8px;
+      padding: 12px 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-size: 18px;
+      color: var(--indigo-900);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .section-header .section-tag {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: linear-gradient(145deg, var(--indigo-200), var(--purple-200));
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #2c2e44;
+    }
+
+    /* Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(6px);
+      animation: fade-in 420ms ease forwards;
+    }
+    .fade-in-2 {
+      opacity: 0;
+      transform: translateY(6px);
+      animation: fade-in 520ms ease forwards;
+    }
+    .fade-in-3 {
+      opacity: 0;
+      transform: translateY(6px);
+      animation: fade-in 620ms ease forwards;
+    }
+    .fade-in-4 {
+      opacity: 0;
+      transform: translateY(6px);
+      animation: fade-in 740ms ease forwards;
+    }
+    @keyframes fade-in {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Tooltips (hover helper) */
+    .hint {
+      position: relative;
+      cursor: help;
+    }
+    .hint:hover::after {
+      content: attr(data-hint);
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 0;
+      max-width: 260px;
+      padding: 8px 10px;
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 10px 26px rgba(67, 56, 202, 0.16);
+      white-space: normal;
+      z-index: 10;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: auto;
+      padding: 24px;
+      background:
+        linear-gradient(180deg, rgba(139, 92, 246, 0.06), rgba(99, 102, 241, 0.06)),
+        var(--purple-50);
+      border-top: 1px solid rgba(99, 102, 241, 0.18);
+    }
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 720px) {
+      .footer-inner {
+        grid-template-columns: 1fr auto;
+      }
+    }
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--indigo-700);
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(99, 102, 241, 0.22);
+      background: #fff;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+      box-shadow: 0 6px 14px rgba(67, 56, 202, 0.12);
+    }
+    .footer-link:hover {
+      transform: translateY(-1px);
+      background: var(--indigo-50);
+      box-shadow: 0 10px 22px rgba(67, 56, 202, 0.16);
+    }
+    .footer-link svg {
+      width: 16px;
+      height: 16px;
+      color: var(--indigo-700);
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .footer-brand .tiny-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, var(--indigo-100), var(--purple-100));
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+    .footer-brand .tiny-badge svg {
+      width: 14px;
+      height: 14px;
+      color: var(--indigo-700);
+    }
+
+    /* Responsive type & spacing adjustments */
+    @media (max-width: 460px) {
+      .icon-badge {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+      }
+      .title-block h1 {
+        font-size: 26px;
+      }
+      .title-block p {
+        font-size: 15px;
+      }
+      .button {
+        padding: 10px 14px;
+      }
+      .card-title {
+        font-size: 17px;
+      }
+    }
+
+    /* Accessible contrast helpers */
+    .sr-only {
+      position: absolute !important;
+      height: 1px; width: 1px;
+      overflow: hidden;
+      clip: rect(1px, 1px, 1px, 1px);
+      white-space: nowrap; /* added line */
+    }
+
+    /* Smooth scrolling for back-to-top */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header -->
+    <header class="header" id="top">
+      <div class="header-inner">
+        <div class="brand-row fade-in">
+          <div class="icon-badge" aria-hidden="true">
+            <!-- Minimalistic medical icon: emergency cross -->
+            <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Emergency cross icon">
+              <rect x="10" y="3" width="4" height="18" rx="2" fill="currentColor"></rect>
+              <rect x="3" y="10" width="18" height="4" rx="2" fill="currentColor"></rect>
+            </svg>
+          </div>
+          <div class="title-block">
+            <h1>Principles of Emergency Medicine</h1>
+            <p>Section 1: Approach to the Emergency Patient</p>
+          </div>
+        </div>
+
+        <div class="header-actions fade-in-2" aria-label="Quick actions">
+          <a class="button primary" href="#sections">
+            <!-- Stethoscope icon -->
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 3v5a3 3 0 0 0 6 0V3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13 8c0 6-4 10-8 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="18" cy="10" r="2" stroke="white" stroke-width="2"/>
+              <path d="M18 12v3a3 3 0 0 1-3 3h-2" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Start learning</span>
+          </a>
+          <a class="button" href="#faq">
+            <!-- Help icon -->
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M9.09 9a3 3 0 0 1 5.82 1c0 2-3 2-3 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>FAQ</span>
+          </a>
+          <a class="button" href="#top">
+            <!-- Up arrow -->
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 19V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Back to top</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="content" id="sections" aria-label="Section 1 content">
+      <div class="content-inner">
+
+        <!-- Section header -->
+        <div class="section-header fade-in">
+          <h2>Approach to the Emergency Patient</h2>
+          <span class="section-tag">Section 1</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Cards grid -->
+        <section class="cards" aria-label="Teaching panels">
+
+          <!-- Introduction to Emergency Medicine -->
+          <article class="card fade-in" aria-labelledby="intro-title">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">
+                <!-- Clipboard icon -->
+                <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Clipboard icon">
+                  <path d="M9 4h6a2 2 0 0 1 2 2v1H7V6a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <rect x="6" y="7" width="12" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+                  <path d="M9 11h6M9 15h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <div id="intro-title" class="card-title">Introduction to Emergency Medicine</div>
+                <div class="card-subtitle">Scope, priorities, and patient-centered care</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="highlight hint" data-hint="Emergency medicine emphasizes rapid assessment, stabilization, and prioritization of life-threatening conditions.">
+                <!-- Star icon -->
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3l2.7 5.47 6.04.88-4.37 4.26 1.03 6-5.4-2.84L6.6 19.6l1.03-6L3.26 9.35l6.04-.88L12 3z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                </svg>
+                Key idea: Rapid, structured, and compassionate care.
+              </p>
+              <ul class="bullets">
+                <li><strong>Focus:</strong> Immediate stabilization, identification of threats to life, and timely interventions.</li>
+                <li><strong>Systems:</strong> Team-based practice, standardized protocols, and clear communication pathways.</li>
+                <li><strong>Safety:</strong> Universal precautions, patient dignity, and minimizing risk during high-stress care.</li>
+              </ul>
+              <div class="key-box" role="note" aria-label="Core principles">
+                <h4>Core principles</h4>
+                <ul>
+                  <li><strong>Structured approach:</strong> Use standardized surveys to ensure no critical step is missed.</li>
+                  <li><strong>Prioritization:</strong> Address airway, breathing, and circulation before detailed histories.</li>
+                  <li><strong>Reassessment:</strong> Repeat evaluations as the patient’s status changes.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Initial Assessment of the Patient -->
+          <article class="card fade-in-2" aria-labelledby="initial-title">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">
+                <!-- Eye/assessment icon -->
+                <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Assessment icon">
+                  <path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7z" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div>
+                <div id="initial-title" class="card-title">Initial Assessment of the Patient</div>
+                <div class="card-subtitle">Scene safety, rapid overview, and vital signs</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="highlight">
+                <!-- Lightning icon -->
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                </svg>
+                Rapid but thorough: observe, listen, and measure essentials.
+              </p>
+              <ul class="bullets">
+                <li><strong>Safety first:</strong> Ensure a safe environment for patient and team before close contact.</li>
+                <li><strong>General impression:</strong> Assess consciousness, distress, and obvious injuries at a glance.</li>
+                <li><strong>Vitals:</strong> Monitor heart rate, blood pressure, respiratory rate, oxygen saturation, and temperature.</li>
+              </ul>
+
+              <details>
+                <summary>
+                  <span class="summary-icon" aria-hidden="true">
+                    <!-- Shield icon -->
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                  </span>
+                  Scene safety checklist
+                </summary>
+                <div class="details-body">
+                  <ul class="bullets">
+                    <li><strong>Hazards:</strong> Identify chemical, electrical, environmental, or crowd-related risks.</li>
+                    <li><strong>Resources:</strong> Confirm availability of equipment, staff, and protective gear.</li>
+                    <li><strong>Access:</strong> Ensure clear pathways for transport and intervention.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- Primary & Secondary Surveys -->
+          <article class="card fade-in-3" aria-labelledby="surveys-title">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">
+                <!-- Heart icon -->
+                <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Heart icon">
+                  <path d="M12 21s-6.5-4.35-8.5-8.4c-2-4.05 1-8.1 5-8.1 2 0 3.5 1.1 3.5 2.5 0-1.4 1.5-2.5 3.5-2.5 4 0 7 4.05 5 8.1C18.5 16.65 12 21 12 21z" stroke="currentColor" stroke-width="2" fill="none"/>
+                </svg>
+              </div>
+              <div>
+                <div id="surveys-title" class="card-title">Primary & Secondary Surveys</div>
+                <div class="card-subtitle">Systematic evaluation: ABC, disability, exposure</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="highlight">
+                <!-- Checklist icon -->
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 11l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                Use a consistent, stepwise approach; reassess frequently.
+              </p>
+
+              <details>
+                <summary>
+                  <span class="summary-icon" aria-hidden="true">
+                    <!-- A icon -->
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M12 4l6 16h-2.5l-1.4-4H9.9l-1.4 4H6L12 4z" stroke="currentColor" stroke-width="2" fill="none"/>
+                    </svg>
+                  </span>
+                  Airway (A)
+                </summary>
+                <div class="details-body">
+                  <ul class="bullets">
+                    <li><strong>Patency:</strong> Check for obstruction, stridor, or compromised airway anatomy.</li>
+                    <li><strong>Positioning:</strong> Optimize head/neck alignment within safety constraints.</li>
+                    <li><strong>Protection:</strong> Consider aspiration risk; ensure readiness for advanced support if needed.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details>
+                <summary>
+                  <span class="summary-icon" aria-hidden="true">
+                    <!-- B icon -->
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M7 4h6a4 4 0 0 1 0 8H7V4zm0 8h7a4 4 0 0 1 0 8H7v-8z" stroke="currentColor" stroke-width="2" fill="none"/>
+                    </svg>
+                  </span>
+                  Breathing (B)
+                </summary>
+                <div class="details-body">
+                  <ul class="bullets">
+                    <li><strong>Effort:</strong> Observe rate, depth, work of breathing, and chest symmetry.</li>
+                    <li><strong>Oxygenation:</strong> Monitor saturation; provide supplemental oxygen as clinically appropriate.</li>
+                    <li><strong>Ventilation:</strong> Evaluate airway pressures and consider assisted ventilation if indicated.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details>
+                <summary>
+                  <span class="summary-icon" aria-hidden="true">
+                    <!-- C icon -->
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M18 8c-1.2-2.4-3.7-4-6.5-4C7.5 4 4 7.6 4 12s3.5 8 7.5 8c2.8 0 5.3-1.6 6.5-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  Circulation (C)
+                </summary>
+                <div class="details-body">
+                  <ul class="bullets">
+                    <li><strong>Perfusion:</strong> Assess pulse quality, capillary refill, skin temperature and color.</li>
+                    <li><strong>Hemorrhage:</strong> Identify bleeding sources; apply pressure and appropriate control methods.</li>
+                    <li><strong>Access:</strong> Establish vascular access and monitor hemodynamic trends.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details>
+                <summary>
+                  <span class="summary-icon" aria-hidden="true">
+                    <!-- D icon -->
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M6 4h6a6 6 0 1 1 0 16H6V4z" stroke="currentColor" stroke-width="2" fill="none"/>
+                    </svg>
+                  </span>
+                  Disability (D)
+                </summary>
+                <div class="details-body">
+                  <ul class="bullets">
+                    <li><strong>Neurologic status:</strong> Consider level of consciousness, pupils, and focal deficits.</li>
+                    <li><strong>Glucose:</strong> Screen for hypoglycemia based on clinical context.</li>
+                    <li><strong>Pain:</strong> Evaluate severity to guide supportive measures.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details>
+                <summary>
+                  <span class="summary-icon" aria-hidden="true">
+                    <!-- E icon -->
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M4 6h16M4 12h12M4 18h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  Exposure (E)
+                </summary>
+                <div class="details-body">
+                  <ul class="bullets">
+                    <li><strong>Full inspection:</strong> Examine for hidden injuries while maintaining privacy and warmth.</li>
+                    <li><strong>Environment:</strong> Prevent hypothermia and protect modesty.</li>
+                    <li><strong>Reassess:</strong> Update findings as new information emerges.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <div class="key-box" role="note" aria-label="Secondary survey essentials">
+                <h4>Secondary survey essentials</h4>
+                <ul>
+                  <li><strong>Head-to-toe exam:</strong> Systematic evaluation guided by patient condition.</li>
+                  <li><strong>Diagnostics:</strong> Order tests based on primary survey findings and differential considerations.</li>
+                  <li><strong>Documentation:</strong> Record changes, interventions, and timelines clearly.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Triage Systems -->
+          <article class="card fade-in-4" aria-labelledby="triage-title">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">
+                <!-- Ambulance icon -->
+                <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Ambulance icon">
+                  <rect x="3" y="8" width="18" height="8" rx="2" stroke="currentColor" stroke-width="2"/>
+                  <path d="M16 8V5h2l3 3v3h-5V8z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>
+                  <circle cx="7" cy="18" r="2" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="17" cy="18" r="2" stroke="currentColor" stroke-width="2"/>
+                  <path d="M6 11h4M8 9v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <div id="triage-title" class="card-title">Triage Systems</div>
+                <div class="card-subtitle">Prioritizing care based on urgency</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="highlight">
+                <!-- Layers icon -->
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3l9 5-9 5-9-5 9-5z" stroke="currentColor" stroke-width="2" fill="none"/>
+                  <path d="M3 13l9 5 9-5" stroke="currentColor" stroke-width="2" fill="none"/>
+                  <path d="M3 17l9 5 9-5" stroke="currentColor" stroke-width="2" fill="none"/>
+                </svg>
+                Assign acuity to allocate resources and minimize delays.
+              </p>
+              <ul class="bullets">
+                <li><strong>Categories:</strong> Group by threat-to-life, time sensitivity, and resource requirements.</li>
+                <li><strong>Consistency:</strong> Use standardized criteria for reliable decisions.</li>
+                <li><strong>Communication:</strong> Share triage status with the team and update when conditions change.</li>
+              </ul>
+              <details>
+                <summary>
+                  <span class="summary-icon" aria-hidden="true">
+                    <!-- Tag icon -->
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M7 7h6l6 6-6 6H7l-6-6 6-6z" stroke="currentColor" stroke-width="2" fill="none"/>
+                    </svg>
+                  </span>
+                  Common triage considerations
+                </summary>
+                <div class="details-body">
+                  <ul class="bullets">
+                    <li><strong>Physiology:</strong> Vitals and symptom severity.</li>
+                    <li><strong>Mechanism:</strong> Injury/illness factors that imply higher risk.</li>
+                    <li><strong>Resources:</strong> Needed labs, imaging, and interventions.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- Patient History & Physical Examination -->
+          <article class="card fade-in" aria-labelledby="hx-title">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">
+                <!-- Stethoscope icon -->
+                <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Stethoscope icon">
+                  <path d="M7 3v5a3 3 0 0 0 6 0V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M13 8c0 6-4 10-8 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="18" cy="10" r="2" stroke="currentColor" stroke-width="2"/>
+                  <path d="M18 12v3a3 3 0 0 1-3 3h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <div id="hx-title" class="card-title">Patient History & Physical Examination</div>
+                <div class="card-subtitle">Targeted questions and focused examination</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="highlight">
+                <!-- Book icon -->
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 5a3 3 0 0 1 3-3h10v18H7a3 3 0 0 1-3-3V5z" stroke="currentColor" stroke-width="2" fill="none"/>
+                  <path d="M7 4h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Tailor depth to stability; prioritize essentials when time is limited.
+              </p>
+              <div class="key-box" role="note" aria-label="History essentials">
+                <h4>History essentials</h4>
+                <ul>
+                  <li><strong>Chief concern:</strong> Clarify the main reason for presentation.</li>
+                  <li><strong>Onset & course:</strong> Determine timing and progression of symptoms.</li>
+                  <li><strong>Associated factors:</strong> Identify triggers, alleviating/exacerbating elements.</li>
+                </ul>
+              </div>
+              <details>
+                <summary>
+                  <span class="summary-icon" aria-hidden="true">
+                    <!-- List icon -->
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M4 6h14M4 12h14M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  Focused physical examination
+                </summary>
+                <div class="details-body">
+                  <ul class="bullets">
+                    <li><strong>Targeted exam:</strong> Align with presenting complaint and survey findings.</li>
+                    <li><strong>Efficiency:</strong> Balance thoroughness with urgency.</li>
+                    <li><strong>Documentation:</strong> Note relevant positives and negatives clearly.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- Life-Saving Interventions -->
+          <article class="card fade-in-2" aria-labelledby="lsi-title">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">
+                <!-- Lifeline icon -->
+                <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Pulse icon">
+                  <path d="M3 12h4l2-4 3 8 2-4h7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <div id="lsi-title" class="card-title">Life-Saving Interventions</div>
+                <div class="card-subtitle">Immediate actions guided by survey findings</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="highlight">
+                <!-- Alert icon -->
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2l10 18H2L12 2z" stroke="currentColor" stroke-width="2" fill="none"/>
+                  <path d="M12 9v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="12" cy="17" r="1" fill="currentColor"/>
+                </svg>
+                Act decisively; reassess outcomes and escalate support as needed.
+              </p>
+              <ul class="bullets">
+                <li><strong>Airway support:</strong> Optimize patency and prepare for advanced management when required.</li>
+                <li><strong>Breathing assistance:</strong> Provide oxygenation/ventilation aligned with clinical judgement.</li>
+                <li><strong>Circulatory support:</strong> Control bleeding and support perfusion; coordinate team tasks.</li>
+              </ul>
+              <details>
+                <summary>
+                  <span class="summary-icon" aria-hidden="true">
+                    <!-- Tools icon -->
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M14 7l3-3 3 3-3 3-3-3zM4 13l3-3 6 6-3 3-6-6z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                      <path d="M16 14l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  Common intervention cues
+                </summary>
+                <div class="details-body">
+                  <ul class="bullets">
+                    <li><strong>Indicators:</strong> Persistently abnormal vitals, altered mental status, or inadequate oxygenation.</li>
+                    <li><strong>Teamwork:</strong> Assign roles; communicate changes promptly.</li>
+                    <li><strong>Monitoring:</strong> Track response and adverse effects; adapt the plan continuously.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </article>
+        </section>
+
+        <!-- FAQ Accordion -->
+        <section class="faq fade-in-3" id="faq" aria-label="Frequently asked questions">
+          <div class="section-header">
+            <h2>FAQ — Approach essentials</h2>
+            <span class="section-tag">Quick answers</span>
+          </div>
+
+          <div class="faq-item">
+            <details>
+              <summary>
+                <span class="faq-icon" aria-hidden="true">
+                  <!-- Question icon -->
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M9.09 9a3 3 0 0 1 5.82 1c0 2-3 2-3 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </span>
+                <span>What comes first when a patient arrives?</span>
+                <span aria-hidden="true">
+                  <!-- Chevron -->
+                  <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                    <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-content">
+                Ensure safety, form a general impression, and begin the primary survey focusing on airway, breathing, and circulation. Reassess as information evolves and escalate interventions when indicated.
+              </div>
+            </details>
+          </div>
+
+          <div class="faq-item">
+            <details>
+              <summary>
+                <span class="faq-icon" aria-hidden="true">
+                  <!-- Layers -->
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3l9 5-9 5-9-5 9-5z" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <path d="M3 13l9 5 9-5" stroke="currentColor" stroke-width="2" fill="none"/>
+                  </svg>
+                </span>
+                <span>How is triage determined?</span>
+                <span aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                    <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-content">
+                Triage uses standardized criteria based on urgency, physiologic status, mechanism of illness/injury, and resource needs. Assign acuity to minimize delays and guide efficient care.
+              </div>
+            </details>
+          </div>
+
+          <div class="faq-item">
+            <details>
+              <summary>
+                <span class="faq-icon" aria-hidden="true">
+                  <!-- Book -->
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M4 5a3 3 0 0 1 3-3h10v18H7a3 3 0 0 1-3-3V5z" stroke="currentColor" stroke-width="2" fill="none"/>
+                  </svg>
+                </span>
+                <span>When do you take a detailed history?</span>
+                <span aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                    <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-content">
+                After stabilization and primary survey, gather a focused history that aligns with current priorities. Depth depends on patient stability and time sensitivity.
+              </div>
+            </details>
+          </div>
+
+          <div class="faq-item">
+            <details>
+              <summary>
+                <span class="faq-icon" aria-hidden="true">
+                  <!-- Pulse -->
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M3 12h4l2-4 3 8 2-4h7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>How do you decide on life-saving interventions?</span>
+                <span aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                    <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-content">
+                Let survey findings and vital trends guide actions. Intervene decisively for compromised airway, inadequate breathing, or poor perfusion, and monitor for response while coordinating team roles.
+              </div>
+            </details>
+          </div>
+        </section>
+      </div>
+    </main>
+        <!-- Continuation: Privacy, patient safety, and signed-over patients (append before closing </main>, </body>, </html>) -->
+    <section class="cards fade-in-4" aria-label="Privacy and patient safety considerations">
+      <!-- ED Privacy & Confidentiality -->
+      <article class="card" aria-labelledby="privacy-title">
+        <div class="card-header">
+          <div class="card-icon" aria-hidden="true">
+            <!-- Lock icon -->
+            <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Lock icon">
+              <rect x="4" y="10" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div id="privacy-title" class="card-title">ED Privacy & Confidentiality</div>
+            <div class="card-subtitle">Balancing access, urgency, and patient dignity</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="highlight">
+            <!-- Shield icon -->
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            Maintain confidentiality even in shared, time-pressured ED spaces.
+          </p>
+          <div class="key-box" role="note" aria-label="Confidentiality realities">
+            <h4>Confidentiality realities</h4>
+            <ul>
+              <li><strong>Shared environments:</strong> Curtains, hallways, and multi-bed areas challenge privacy.</li>
+              <li><strong>Communication:</strong> Care discussions often occur in open spaces or over the phone.</li>
+              <li><strong>Leadership:</strong> EPs can model and advocate for confidentiality in the ED.</li>
+            </ul>
+          </div>
+          <details>
+            <summary>
+              <span class="summary-icon" aria-hidden="true">
+                <!-- Info icon -->
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                  <path d="M12 8h.01M11 11h2v5h-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              Practical steps to protect privacy
+            </summary>
+            <div class="details-body">
+              <ul class="bullets">
+                <li><strong>Limit exposure:</strong> Use lower voices, confirm identities, and move sensitive talks to semi-private areas when possible.</li>
+                <li><strong>Cue the team:</strong> Remind staff and consultants to avoid PHI in public corridors.</li>
+                <li><strong>Set expectations:</strong> Explain constraints to patients; reaffirm commitment to confidentiality.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Patient Safety & System Errors -->
+      <article class="card" aria-labelledby="safety-title">
+        <div class="card-header">
+          <div class="card-icon" aria-hidden="true">
+            <!-- Alert/triangle icon -->
+            <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Alert icon">
+              <path d="M12 2l10 18H2L12 2z" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M12 9v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="17" r="1" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <div id="safety-title" class="card-title">Patient Safety & System Reliability</div>
+            <div class="card-subtitle">Human factors, fatigue, and error reduction</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="highlight">
+            <!-- Layers icon -->
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3l9 5-9 5-9-5 9-5z" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M3 13l9 5 9-5" stroke="currentColor" stroke-width="2" fill="none"/>
+            </svg>
+            High volumes, complex acuity, and fatigue increase risk—design systems to buffer them.
+          </p>
+          <ul class="bullets">
+            <li><strong>Error awareness:</strong> Mistakes rise during surges, at shift ends, and overnight.</li>
+            <li><strong>System thinking:</strong> Focus on process reliability, not just individual performance.</li>
+            <li><strong>Rapid operations:</strong> Turnover, room changes, and fast reporting demand robust safeguards.</li>
+          </ul>
+          <details>
+            <summary>
+              <span class="summary-icon" aria-hidden="true">
+                <!-- Tools icon -->
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M14 7l3-3 3 3-3 3-3-3zM4 13l3-3 6 6-3 3-6-6z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                  <path d="M16 14l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              Examples of system supports
+            </summary>
+            <div class="details-body">
+              <ul class="bullets">
+                <li><strong>Checklists:</strong> Use standardized handoffs and survey prompts.</li>
+                <li><strong>Redundancy:</strong> Dual verification for high-risk meds and dispositions.</li>
+                <li><strong>Dashboards:</strong> Track pending labs, imaging, and consultant callbacks.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Signed-over Patients at Shift End -->
+      <article class="card" aria-labelledby="handoff-title">
+        <div class="card-header">
+          <div class="card-icon" aria-hidden="true">
+            <!-- Exchange/arrows icon -->
+            <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Handoff icon">
+              <path d="M5 7h8l-3-3M19 17h-8l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div id="handoff-title" class="card-title">Signed-over Patients at Shift End</div>
+            <div class="card-subtitle">Clear plans, transparency, and risk mitigation</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="highlight">
+            <!-- Clipboard-check icon -->
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 4h6a2 2 0 0 1 2 2v1H7V6a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="6" y="7" width="12" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M9 11l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Handoffs are high risk—clarity prevents drift and delays.
+          </p>
+          <div class="key-box" role="note" aria-label="Handoff essentials">
+            <h4>Handoff essentials</h4>
+            <ul>
+              <li><strong>Pending items:</strong> Labs, imaging, consultant callbacks, and observation goals.</li>
+              <li><strong>Contingencies:</strong> Predetermine likely dispositions based on expected outcomes.</li>
+              <li><strong>Transparency:</strong> If the plan is unclear, say so—invite a fresh perspective.</li>
+            </ul>
+          </div>
+          <details>
+            <summary>
+              <span class="summary-icon" aria-hidden="true">
+                <!-- People/team icon -->
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="8" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="16" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+                  <path d="M4 20c0-2.2 1.8-4 4-4s4 1.8 4 4M12 20c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              Safer handoff patterns
+            </summary>
+            <div class="details-body">
+              <ul class="bullets">
+                <li><strong>Structured summary:</strong> One-liner, problem list, current status, next steps.</li>
+                <li><strong>Time anchors:</strong> Expected test/result times and escalation triggers.</li>
+                <li><strong>Ownership:</strong> Confirm who follows up each pending item after sign-over.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <!-- Continuation: Raw educational text block (accessible prose) -->
+    <section class="fade-in" aria-label="Extended reading on ED privacy and safety">
+      <div class="divider"></div>
+      <article class="card" aria-labelledby="extended-reading-title">
+        <div class="card-header">
+          <div class="card-icon" aria-hidden="true">
+            <!-- Document icon -->
+            <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Document icon">
+              <path d="M6 3h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M14 3v5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div id="extended-reading-title" class="card-title">Extended reading: ED privacy, patient safety, and sign-over risks</div>
+            <div class="card-subtitle">Educational excerpt for teaching context</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="key-box" role="note" aria-label="Reading note">
+            <h4>Reading note</h4>
+            <ul>
+              <li><strong>Purpose:</strong> Provide context on confidentiality, error awareness, and shift transitions.</li>
+              <li><strong>Use:</strong> Discuss in class, link to local policies, and develop handoff checklists.</li>
+            </ul>
+          </div>
+
+          <div role="article" aria-label="Raw excerpt">
+            <p>
+              Unfortunately, the ED environment is not
+              always conducive to privacy. Despite the Health
+              Insurance Portability and Accountability Act
+              (HIPAA) of 1996 and Protected Health
+              1 Approach to the emergency patient
+              Gus M. Garmel, MD
+              Approach to the emergency patient
+              4 Principles of Emergency Medicine
+              Information (PHI) for patients, attempts to maintain patient confidentiality in the ED present a
+              continuous challenge. Discussions about patient
+              care issues between health care providers, staff,
+              patients, and family members often take place
+              behind nothing more than a curtain. Shared
+              spaces, hallways, lack of private rooms or beds,
+              and the demands of time-pressured discussions,
+              often in open spaces, over the phone, or with
+              consultants stretch efforts at maintaining patient
+              confidentiality. The leadership role that EPs have
+              in the ED affords them the opportunity to demonstrate respect for patient confidentiality and to
+              remind others of the importance of upholding
+              this principle.
+            </p>
+            <p>
+              Recently, there has been tremendous publicity
+              regarding medical errors and patient safety.
+              Human error may occur at any time, but is more
+              likely during high patient volumes or when multiple complicated patients of high acuity present
+              simultaneously. Error has been demonstrated to
+              occur more frequently when provider fatigue is
+              greatest (for example, at the end of a challenging
+              shift or after being awake all night). Systems
+              errors are even more likely to occur during these
+              circumstances. Attention has been placed on
+              reducing errors and improving patient safety,
+              using the airline industry as an example. Airline
+              pilots, however, are not required to fly more than
+              one plane at the same time, while simulating
+              take-off, landing, and changing course. The EM
+              community should embrace the federal
+              
+                  <!-- Continuation: Scope of the problem and clinical highlights (append before closing tags) -->
+    <section class="fade-in" aria-label="Scope of the problem">
+      <div class="section-header">
+        <h2>Scope of the problem</h2>
+        <span class="section-tag">Context & impact</span>
+      </div>
+
+      <article class="card" aria-labelledby="scope-title">
+        <div class="card-header">
+          <div class="card-icon" aria-hidden="true">
+            <!-- Globe icon -->
+            <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Global context icon">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+              <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div id="scope-title" class="card-title">Emergency medicine mission</div>
+            <div class="card-subtitle">Always on, patient-centered, system-critical</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="highlight">
+            <!-- Target icon -->
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            Evaluate, manage, treat, and help prevent unexpected illness and injury—24/7/365.
+          </p>
+          <ul class="bullets">
+            <li><strong>Availability:</strong> Care must be continuously available as part of the health system.</li>
+            <li><strong>Inclusivity:</strong> EPs assess any condition perceived as urgent by patients or advocates.</li>
+            <li><strong>Reassurance:</strong> Provide sensitive care even when urgency is perceived but not present.</li>
+            <li><strong>Access:</strong> EM supports those with limited pathways to care, sustaining the safety net.</li>
+          </ul>
+
+          <details>
+            <summary>
+              <span class="summary-icon" aria-hidden="true">
+                <!-- Document icon -->
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M6 3h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2" fill="none"/>
+                  <path d="M14 3v5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              Educational excerpt
+            </summary>
+            <div class="details-body">
+              <p>
+                A landmark article by Schneider, et al. from the EM literature defines our specialty as one “… with
+                the principle mission of evaluating, managing, treating and preventing unexpected illness and injury.”
+                As emergency medical care is an essential component of a comprehensive health care delivery system,
+                it must be available 24 hours a day. EPs provide rapid assessment and treatment of any patient with a
+                medical emergency. In addition, they are responsible for the initial assessment and care of any medical
+                condition that a patient believes requires urgent attention. One key aspect of this commentary is that
+                patients may believe they require urgent attention, when in fact they do not. It remains our mission to
+                provide patients the opportunity to receive sensitive medical care and reassurance even under this
+                circumstance. EPs also provide medical support for individuals who lack access to other avenues of care.
+                As the number of uninsured and underinsured persons in the US increases, and growing numbers of
+                health clinics close, many of these individuals will use the ED for their primary as well as emergency care.
+                This has placed a tremendous burden on the safety net provided by the specialty of EM.
+              </p>
+              <p>
+                In 2000, ED visits climbed to 108 million, a 14% increase from 1997. In California, patients visiting EDs
+                were found to be sicker than ever before, with an increase in critical emergency care visits by 59% between
+                1990 and 1999. Although there were just over 4,000 EDs in 2000, the number of EDs has decreased as
+                hospitals and trauma centers are forced to close. The number of EPs in clinical practice reported by the
+                American College of Emergency Physicians (ACEP) in 1999 was just under 32,000, a decrease from 1997.
+                There has been an increase in the number of nurse practitioners and physician assistants trained to work
+                in emergency care settings, and many hospitals are staffing urgent care and fast-track areas with these practitioners.
+              </p>
+              <p>
+                With decreased funding available for non-ED clinics, and increasing numbers of patients without health insurance
+                who use the ED as their primary (or only) source of health care, the worsening of ED overcrowding is inevitable.
+                Hamilton describes the clinical practice of EM in his textbook as one that “… encompasses the initial evaluation,
+                treatment, and disposition of any person at any time for any symptom, event, or disorder deemed by the person – or
+                someone acting on his or her behalf – to require expeditious medical, surgical, or psychiatric attention.” This philosophy
+                creates tremendous challenges, as well as opportunities, unique to the specialty of EM. EDs must be fully staffed and
+                always prepared while never entirely certain of patient needs at any given moment. Despite statistics on the number of
+                patients presenting at different times on different days in different months, no one can predict the exact number of medical
+                staff needed to care for even one emergency patient. Clearly, staffing an ED to be fully operational is an expensive proposition
+                given this scenario.
+              </p>
+            </div>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <!-- Clinical scope highlights and interactive categories -->
+    <section class="fade-in-2" aria-label="Clinical scope highlights">
+      <div class="section-header">
+        <h2>Clinical scope highlights</h2>
+        <span class="section-tag">Common reasons & categories</span>
+      </div>
+
+      <div class="cards" role="list">
+        <article class="card" role="listitem" aria-labelledby="cat-pain">
+          <div class="card-header">
+            <div class="card-icon" aria-hidden="true">
+              <!-- Pain icon -->
+              <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Pain icon">
+                <path d="M12 2l3 6 6 3-6 3-3 6-3-6-6-3 6-3 3-6z" stroke="currentColor" stroke-width="2" fill="none"/>
+              </svg>
+            </div>
+            <div>
+              <div id="cat-pain" class="card-title">Pain</div>
+              <div class="card-subtitle">Traumatic or atraumatic</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="highlight">
+              <!-- Dot grid -->
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 5h2v2H5V5zm6 0h2v2h-2V5zm6 0h2v2h-2V5zM5 11h2v2H5v-2zm6 0h2v2h-2v-2zm6 0h2v2h-2v-2zM5 17h2v2H5v-2zm6 0h2v2h-2v-2zm6 0h2v2h-2v-2z" fill="currentColor"/>
+              </svg>
+              Chest, abdominal, head, extremity, low back, ear, throat, eye pain.
+            </p>
+          </div>
+        </article>
+
+        <article class="card" role="listitem" aria-labelledby="cat-difficulty">
+          <div class="card-header">
+            <div class="card-icon" aria-hidden="true">
+              <!-- Breath icon -->
+              <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Difficulty icon">
+                <path d="M3 12c3-5 15-5 18 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M6 16c3-3 9-3 12 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div id="cat-difficulty" class="card-title">Difficulty with…</div>
+              <div class="card-subtitle">Breathing, vision, balance, more</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="highlight">
+              <!-- Compass icon -->
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 12l4-2-2 4-2-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+              Includes breathing, vision, urination, swallowing, cognition, ambulation, sensation, seizures.
+            </p>
+          </div>
+        </article>
+
+        <article class="card" role="listitem" aria-labelledby="cat-fever">
+          <div class="card-header">
+            <div class="card-icon" aria-hidden="true">
+              <!-- Thermometer icon -->
+            <!-- Thermometer icon replaced with your image -->
+<img src="https://i.postimg.cc/dLNXKT5b/Hero.png" width="22" height="22" alt="icon" />
+
+            </div>
+            <div>
+              <div id="cat-fever" class="card-title">Fever</div>
+              <div class="card-subtitle">Children and adults</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="highlight">
+              <!-- Virus icon -->
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 2v4M12 18v4M2 12h4M18 12h4M5.5 5.5l2.8 2.8M15.7 15.7l2.8 2.8M18.5 5.5l-2.8 2.8M8.3 15.7l-2.8 2.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              Viral/bacterial infections, surgical, OB-GYN, vascular, drug-related, and systemic causes.
+            </p>
+          </div>
+        </article>
+
+        <article class="card" role="listitem" aria-labelledby="cat-bleeding">
+          <div class="card-header">
+            <div class="card-icon" aria-hidden="true">
+              <!-- Drop icon -->
+              <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Bleeding icon">
+                <path d="M12 3c5 7 5 10 0 14s-9-3-9-7 4-7 9-7z" stroke="currentColor" stroke-width="2" fill="none"/>
+              </svg>
+            </div>
+            <div>
+              <div id="cat-bleeding" class="card-title">Bleeding</div>
+              <div class="card-subtitle">Painful or painless</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="highlight">
+              <!-- Bandage icon -->
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="5" y="5" width="14" height="14" rx="3" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="12" r="1" fill="currentColor"/>
+                <circle cx="9" cy="12" r="1" fill="currentColor"/>
+                <circle cx="15" cy="12" r="1" fill="currentColor"/>
+              </svg>
+              Lacerations, vaginal bleeding, GI bleeding, epistaxis, and hematologic disorders.
+            </p>
+          </div>
+        </article>
+
+        <article class="card" role="listitem" aria-labelledby="cat-social">
+          <div class="card-header">
+            <div class="card-icon" aria-hidden="true">
+              <!-- People icon -->
+              <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Social concerns icon">
+                <circle cx="8" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+                <circle cx="16" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+                <path d="M4 20c0-2.2 1.8-4 4-4s4 1.8 4 4M12 20c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div id="cat-social" class="card-title">Social concerns</div>
+              <div class="card-subtitle">Functional and environmental needs</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="highlight">
+              <!-- Home icon -->
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V13H9v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+              Self-care limitations, behavioral changes, substance-related issues, homelessness, and hunger.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive table: Top 10 reasons for ED visit (2001 CDC-P) -->
+    <section class="fade-in-3" aria-label="Top reasons for ED visits">
+      <div class="section-header">
+        <h2>Top reasons for ED visits</h2>
+        <span class="section-tag">2001 CDC-P survey</span>
+      </div>
+
+      <article class="card" aria-labelledby="table-title">
+        <div class="card-header">
+          <div class="card-icon" aria-hidden="true">
+            <!-- Chart icon -->
+            <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Chart icon">
+              <path d="M4 20h16M6 18V8m4 10V4m4 14v-6m4 6v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div id="table-title" class="card-title">National Hospital Ambulatory Medical Care Survey</div>
+            <div class="card-subtitle">Centers for Disease Control and Prevention</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div style="overflow:auto">
+            <table style="width:100%; border-collapse:collapse; border:1px solid var(--border)">
+              <thead style="background:linear-gradient(145deg, var(--indigo-100), var(--purple-100));">
+                <tr>
+                  <th style="padding:10px; text-align:left; color:var(--indigo-800)">Rank</th>
+                  <th style="padding:10px; text-align:left; color:var(--indigo-800)">Reason</th>
+                  <th style="padding:10px; text-align:right; color:var(--indigo-800)">Estimated visits</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td style="padding:10px">1</td><td style="padding:10px">Abdominal pain</td><td style="padding:10px; text-align:right">6,789,000</td></tr>
+                <tr style="background:var(--indigo-50)"><td style="padding:10px">2</td><td style="padding:10px">Chest pain</td><td style="padding:10px; text-align:right">5,798,000</td></tr>
+                <tr><td style="padding:10px">3</td><td style="padding:10px">Fever</td><td style="padding:10px; text-align:right">4,383,000</td></tr>
+                <tr style="background:var(--indigo-50)"><td style="padding:10px">4</td><td style="padding:10px">Headache</td><td style="padding:10px; text-align:right">2,962,000</td></tr>
+                <tr><td style="padding:10px">5</td><td style="padding:10px">Shortness of breath</td><td style="padding:10px; text-align:right">2,701,000</td></tr>
+                <tr style="background:var(--indigo-50)"><td style="padding:10px">6</td><td style="padding:10px">Back symptoms</td><td style="padding:10px; text-align:right">2,595,000</td></tr>
+                <tr><td style="padding:10px">7</td><td style="padding:10px">Cough</td><td style="padding:10px; text-align:right">2,592,000</td></tr>
+                <tr style="background:var(--indigo-50)"><td style="padding:10px">8</td><td style="padding:10px">Pain</td><td style="padding:10px; text-align:right">2,335,000</td></tr>
+                <tr><td style="padding:10px">9</td><td style="padding:10px">Laceration</td><td style="padding:10px; text-align:right">2,322,000</td></tr>
+                <tr style="background:var(--indigo-50)"><td style="padding:10px">10</td><td style="padding:10px">Throat symptoms</td><td style="padding:10px; text-align:right">2,043,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <blockquote class="hint" data-hint="Use ranks to anticipate resource needs in staffing plans.">Tip: Align staffing to the top complaint patterns.</blockquote>
+        </div>
+      </article>
+    </section>
+
+    <!-- Coordinative care and consultation -->
+    <section class="fade-in-4" aria-label="Coordinative care">
+      <div class="section-header">
+        <h2>Coordinative care</h2>
+        <span class="section-tag">Consultation & disposition</span>
+      </div>
+
+      <article class="card" aria-labelledby="coord-title">
+        <div class="card-header">
+          <div class="card-icon" aria-hidden="true">
+            <!-- Network icon -->
+            <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Network icon">
+              <circle cx="5" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+              <circle cx="19" cy="6" r="3" stroke="currentColor" stroke-width="2"/>
+              <circle cx="19" cy="18" r="3" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 12h8M8 12l9-6M8 12l9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div id="coord-title" class="card-title">Information flow and team support</div>
+            <div class="card-subtitle">Beyond one specialty, toward beneficence</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="highlight">
+            <!-- People icon -->
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="8" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+              <circle cx="16" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+              <path d="M4 20c0-2.2 1.8-4 4-4s4 1.8 4 4M12 20c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Seek collateral information; involve appropriate consultants; coordinate behind the scenes.
+          </p>
+          <ul class="bullets">
+            <li><strong>Family input:</strong> Helpful in understanding progression and baseline function.</li>
+            <li><strong>Prehospital data:</strong> Context on living situation and initial status.</li>
+            <li><strong>Consultant fit:</strong> Involve the “proper” teams to avoid tunnel vision and missed mixed etiologies.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Anatomic essentials: ABCDE interactive accordion -->
+    <section class="fade-in" aria-label="Anatomic essentials">
+      <div class="section-header">
+        <h2>Anatomic essentials</h2>
+        <span class="section-tag">Structured overview</span>
+      </div>
+
+      <article class="card" aria-labelledby="anatomy-title">
+        <div class="card-header">
+          <div class="card-icon" aria-hidden="true">
+            <!-- Anatomy icon -->
+            <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Anatomy icon">
+              <path d="M12 3c4 0 7 3 7 7s-3 7-7 7-7-3-7-7 3-7 7-7z" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 7v6m-3-3h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div id="anatomy-title" class="card-title">ABCDE: Functional perspective</div>
+            <div class="card-subtitle">Airway, Breathing, Circulation, Disability, Exposure</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <details open>
+            <summary>
+              <span class="summary-icon" aria-hidden="true">
+                <!-- A -->
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 4l6 16h-2.5l-1.4-4H9.9l-1.4 4H6L12 4z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </span>
+              Airway
+            </summary>
+            <div class="details-body">
+              <ul class="bullets">
+                <li><strong>Gas exchange & protection:</strong> Prevent aspiration; consider medication routes.</li>
+                <li><strong>ICP context:</strong> Modest hyperventilation may induce cerebral vasoconstriction in select scenarios.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span class="summary-icon" aria-hidden="true">
+                <!-- B -->
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M7 4h6a4 4 0 0 1 0 8H7V4zm0 8h7a4 4 0 0 1 0 8H7v-8z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </span>
+              Breathing
+            </summary>
+            <div class="details-body">
+              <ul class="bullets">
+                <li><strong>Dependencies:</strong> Lungs, thoracic cavity, respiratory muscles, CNS control.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span class="summary-icon" aria-hidden="true">
+                <!-- C -->
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M18 8c-1.2-2.4-3.7-4-6.5-4C7.5 4 4 7.6 4 12s3.5 8 7.5 8c2.8 0 5.3-1.6 6.5-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              Circulation
+            </summary>
+            <div class="details-body">
+              <ul class="bullets">
+                <li><strong>Compromise:</strong> Hemorrhage, dehydration, vascular catastrophe, cardiovascular collapse, shock responses.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span class="summary-icon" aria-hidden="true">
+                <!-- D -->
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M6 4h6a6 6 0 1 1 0 16H6V4z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </span>
+              Disability
+            </summary>
+            <div class="details-body">
+              <ul class="bullets">
+                <li><strong>Neuro exam:</strong> LOC, mini-mental, motor, sensory, reflexes, cranial nerves, cerebellar function as appropriate.</li>
+                <li><strong>Neurovascular:</strong> Extremity supply post-laceration/injury; dermatomes for symptom mapping.</li>
+                <li><strong>Tools:</strong> AVPU and GCS track status and change over time.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span class="summary-icon" aria-hidden="true">
+                <!-- E -->
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4 6h16M4 12h12M4 18h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              Exposure
+            </summary>
+            <div class="details-body">
+              <ul class="bullets">
+                <li><strong>Detect injuries:</strong> Prevent misses; consider environmental contributors (heat, cold, water, toxins).</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <!-- Mini interactive: Complaint-to-action mapping -->
+    <section class="fade-in-2" aria-label="Complaint-to-action mapping">
+      <div class="section-header">
+        <h2>Complaint-to-action mapping</h2>
+        <span class="section-tag">Visual cues</span>
+      </div>
+
+      <style>
+        .map-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        @media (min-width: 840px) {
+          .map-grid {
+            grid-template-columns: 1fr 1fr;
+          }
+        }
+        .map-item {
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          background: #fff;
+          box-shadow: var(--card-shadow);
+          padding: 14px;
+          transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+        .map-item:hover {
+          transform: translateY(-1px);
+          box-shadow: var(--card-shadow-hover);
+        }
+        .map-head {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          font-weight: 800;
+          color: var(--indigo-800);
+          margin-bottom: 8px;
+        }
+        .map-body {
+          color: var(--muted);
+          font-weight: 600;
+        }
+      </style>
+
+      <div class="map-grid" role="list">
+        <div class="map-item" role="listitem">
+          <div class="map-head">
+            <!-- Abdomen icon -->
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22" aria-hidden="true">
+              <path d="M9 5h6l3 5-3 9H9L6 10 9 5z" stroke="currentColor" stroke-width="2" fill="none"/>
+            </svg>
+            Abdominal pain
+          </div>
+          <div class="map-body">
+            <ul class="bullets">
+              <li><strong>Scan:</strong> Stability, peritoneal signs.</li>
+              <li><strong>Prioritize:</strong> ABCDE then focused exam.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="map-item" role="listitem">
+          <div class="map-head">
+            <!-- Heart icon -->
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22" aria-hidden="true">
+              <path d="M12 21s-6.5-4.35-8.5-8.4c-2-4.05 1-8.1 5-8.1 2 0 3.5 1.1 3.5 2.5 0-1.4 1.5-2.5 3.5-2.5 4 0 7 4.05 5 8.1C18.5 16.65 12 21 12 21z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            Chest pain
+          </div>
+          <div class="map-body">
+            <ul class="bullets">
+              <li><strong>Scan:</strong> Stability and perfusion.</li>
+              <li><strong>Prioritize:</strong> ABCDE; focused risk assessment.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="map-item" role="listitem">
+          <div class="map-head">
+           <!-- Thermometer icon replaced with your image -->
+<img src="https://i.postimg.cc/dLNXKT5b/Hero.png" width="22" height="22" alt="icon" />
+
+            Fever
+          </div>
+          <div class="map-body">
+            <ul class="bullets">
+              <li><strong>Scan:</strong> Stability; hydration context.</li>
+              <li><strong>Prioritize:</strong> ABCDE; focused infectious considerations.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="map-item" role="listitem">
+          <div class="map-head">
+            <!-- Bandage icon -->
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22" aria-hidden="true">
+              <rect x="5" y="5" width="14" height="14" rx="3" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="12" r="1" fill="currentColor"/>
+              <circle cx="9" cy="12" r="1" fill="currentColor"/>
+              <circle cx="15" cy="12" r="1" fill="currentColor"/>
+            </svg>
+            Laceration
+          </div>
+          <div class="map-body">
+            <ul class="bullets">
+              <li><strong>Scan:</strong> Bleeding control, neurovascular status.</li>
+              <li><strong>Prioritize:</strong> ABCDE; exposure to detect associated injury.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+        <!-- Continuation: Patient history and interactive mnemonics (append before closing tags) -->
+    <section class="fade-in" aria-label="Patient history">
+      <div class="section-header">
+        <h2>Patient history</h2>
+        <span class="section-tag">Diagnosis through listening</span>
+      </div>
+
+      <article class="card" aria-labelledby="history-title">
+        <div class="card-header">
+          <div class="card-icon" aria-hidden="true">
+            <!-- Book icon -->
+            <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="History icon">
+              <path d="M4 5a3 3 0 0 1 3-3h10v18H7a3 3 0 0 1-3-3V5z" stroke="currentColor" stroke-width="2"/>
+              <path d="M7 4h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div id="history-title" class="card-title">History as cornerstone</div>
+            <div class="card-subtitle">Up to 85% of diagnoses from history + exam</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="highlight">
+            <!-- Target icon -->
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            Patient history remains the most powerful diagnostic tool in emergency medicine.
+          </p>
+          <ul class="bullets">
+            <li><strong>Focus:</strong> Current problem(s) with room for relevant context.</li>
+            <li><strong>Extremis:</strong> History and exam must be concurrent; rely on clinical impression and bedside tests.</li>
+            <li><strong>Disposition:</strong> Final diagnosis not always necessary; safe disposition and follow-up may matter more.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Patient interaction essentials -->
+    <section class="fade-in-2" aria-label="Patient interaction essentials">
+      <div class="section-header">
+        <h2>Patient interaction essentials</h2>
+        <span class="section-tag">Respect and presence</span>
+      </div>
+
+      <article class="card" aria-labelledby="interaction-title">
+        <div class="card-header">
+          <div class="card-icon" aria-hidden="true">
+            <!-- Handshake icon -->
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 12l4-4 4 4 4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M4 16l4-4 4 4 4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div id="interaction-title" class="card-title">Gestures and presence</div>
+            <div class="card-subtitle">Small acts, big impact</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul class="bullets">
+            <li><strong>Introduction:</strong> Use prefix (doctor, student) and training background.</li>
+            <li><strong>Gesture:</strong> Handshake or wrist touch conveys respect.</li>
+            <li><strong>Position:</strong> Sit at bedside; patients perceive more time spent.</li>
+            <li><strong>Eye contact:</strong> Listen fully before note-taking.</li>
+            <li><strong>Comfort:</strong> Offer pillow, blanket, water, adjust bed, cover patient.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Question styles -->
+    <section class="fade-in-3" aria-label="Question styles">
+      <div class="section-header">
+        <h2>Question styles</h2>
+        <span class="section-tag">Open-ended vs directed</span>
+      </div>
+
+      <article class="card" aria-labelledby="questions-title">
+        <div class="card-header">
+          <div class="card-icon" aria-hidden="true">
+            <!-- Speech bubble icon -->
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 4h16v12H5l-1 4V4z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <div id="questions-title" class="card-title">Questioning approach</div>
+            <div class="card-subtitle">Balance open-ended and directed</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul class="bullets">
+            <li><strong>Open-ended:</strong> Let patients describe in their own words.</li>
+            <li><strong>Yes/No:</strong> Useful for specific conditions (e.g., diabetes).</li>
+            <li><strong>Directed:</strong> Necessary in extremis or when responses are unclear.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Mnemonics: PQRST and AMPLTOE -->
+    <section class="fade-in-4" aria-label="Diagnostic mnemonics">
+      <div class="section-header">
+        <h2>Diagnostic mnemonics</h2>
+        <span class="section-tag">Structured history tools</span>
+      </div>
+
+      <article class="card" aria-labelledby="pqrst-title">
+        <div class="card-header">
+          <div class="card-icon" aria-hidden="true">
+            <!-- Timeline icon -->
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 12h16M12 4v16" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <div id="pqrst-title" class="card-title">P-Q-R-S-T mnemonic</div>
+            <div class="card-subtitle">Pain history framework</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <table style="width:100%; border-collapse:collapse; border:1px solid var(--border)">
+            <thead style="background:linear-gradient(145deg, var(--indigo-100), var(--purple-100));">
+              <tr>
+                <th style="padding:10px; text-align:left">Letter</th>
+                <th style="padding:10px; text-align:left">Meaning</th>
+                <th style="padding:10px; text-align:left">Example question</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:10px"><strong>P</strong></td><td style="padding:10px">Provocative/Palliative</td><td style="padding:10px">What makes it worse or better?</td></tr>
+              <tr style="background:var(--indigo-50)"><td style="padding:10px"><strong>Q</strong></td><td style="padding:10px">Quality</td><td style="padding:10px">Describe your pain (sharp, dull)?</td></tr>
+              <tr><td style="padding:10px"><strong>R</strong></td><td style="padding:10px">Region/Radiation</td><td style="padding:10px">Where is it? Does it radiate?</td></tr>
+              <tr style="background:var(--indigo-50)"><td style="padding:10px"><strong>S</strong></td><td style="padding:10px">Severity</td><td style="padding:10px">Rate 0–10 or use faces scale.</td></tr>
+              <tr><td style="padding:10px"><strong>T</strong></td><td style="padding:10px">Timing</td><td style="padding:10px">When did it start? How long? What were you doing?</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+         <!-- Continuation: Additional mnemonic AMPLTOE table (append before closing tags) -->
+      <article class="card" aria-labelledby="ampltoe-table-title">
+        <div class="card-header">
+          <div class="card-icon" aria-hidden="true">
+            <!-- Layers icon -->
+            <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Mnemonic icon">
+              <path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <div id="ampltoe-table-title" class="card-title">A-M-P-L-T-O-E mnemonic</div>
+            <div class="card-subtitle">Additional historical elements</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <table style="width:100%; border-collapse:collapse; border:1px solid var(--border)">
+            <thead style="background:linear-gradient(145deg, var(--indigo-100), var(--purple-100));">
+              <tr>
+                <th style="padding:10px; text-align:left">Letter</th>
+                <th style="padding:10px; text-align:left">Meaning</th>
+                <th style="padding:10px; text-align:left">Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:10px"><strong>A</strong></td>
+                <td style="padding:10px">Allergies</td>
+                <td style="padding:10px">Discuss allergies to medications, latex, seasonal allergens, or other triggers.</td>
+              </tr>
+              <tr style="background:var(--indigo-50)">
+                <td style="padding:10px"><strong>M</strong></td>
+                <td style="padding:10px">Medications</td>
+                <td style="padding:10px">Include prescription and nonprescription; patients may omit common drugs, vitamins, or herbal remedies.</td>
+              </tr>
+              <tr>
+                <td style="padding:10px"><strong>P</strong></td>
+                <td style="padding:10px">Past medical history</td>
+                <td style="padding:10px">Previous illnesses may recur or increase risk; note similar past conditions.</td>
+              </tr>
+              <tr style="background:var(--indigo-50)">
+                <td style="padding:10px"><strong>L</strong></td>
+                <td style="padding:10px">Last meal</td>
+                <td style="padding:10px">Relates to airway protection in sedation or surgery; otherwise limited diagnostic value.</td>
+              </tr>
+              <tr>
+                <td style="padding:10px"><strong>T</strong></td>
+                <td style="padding:10px">Tetanus status</td>
+                <td style="padding:10px">Update every 5–10 years; consider wound type and tetanus risk.</td>
+              </tr>
+              <tr style="background:var(--indigo-50)">
+                <td style="padding:10px"><strong>O</strong></td>
+                <td style="padding:10px">Other symptoms/operations</td>
+                <td style="padding:10px">Associated symptoms aid diagnosis; include prior surgeries often omitted by patients.</td>
+              </tr>
+              <tr>
+                <td style="padding:10px"><strong>E</strong></td>
+                <td style="padding:10px">Events/EMS/Environment</td>
+                <td style="padding:10px">Events leading to illness, EMS interventions/complications, and environmental influences (heat, cold, toxins, parties).</td>
+              </tr>
+            </tbody>
+          </table>
+          <blockquote class="hint" data-hint="Use AMPLTOE alongside PQRST for a complete patient history.">Tip: Combine AMPLTOE with PQRST to ensure thorough historical coverage.</blockquote>
+        </div>
+      </article>
+          <!-- Continuation: Associated symptoms, warning signs, and physical examination (append before closing tags) -->
+    <section class="fade-in" aria-label="Associated symptoms and parsimony">
+      <div class="section-header">
+        <h2>Associated symptoms & diagnostic parsimony</h2>
+        <span class="section-tag">History cues</span>
+      </div>
+
+      <article class="card" aria-labelledby="assoc-title">
+        <div class="card-header">
+          <div class="card-icon" aria-hidden="true">
+            <!-- Puzzle icon -->
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M9 3h6v4h4v6h-4v4H9v-4H5V7h4V3z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <div id="assoc-title" class="card-title">Associated symptoms</div>
+            <div class="card-subtitle">Clues from symptom constellations</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="highlight">
+            Parsimony: one disease explaining all symptoms is more likely than multiple coincidental diseases.
+          </p>
+          <ul class="bullets">
+            <li><strong>Family history:</strong> Ask if relatives had similar pain.</li>
+            <li><strong>Patient perspective:</strong> Ask what they think is the cause.</li>
+            <li><strong>Extremes of age:</strong> Newborns and elderly have higher risk of serious infections and comorbidities.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Interactive table: Key associated symptoms -->
+    <section class="fade-in-2" aria-label="Key associated symptoms">
+      <div class="section-header">
+        <h2>Key associated symptoms</h2>
+        <span class="section-tag">Table 1.4</span>
+      </div>
+
+      <article class="card" aria-labelledby="assoc-table">
+        <div class="card-header">
+          <div class="card-icon" aria-hidden="true">
+            <!-- Symptoms icon -->
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 7v5l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div id="assoc-table" class="card-title">Symptom categories</div>
+            <div class="card-subtitle">Grouped by system</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <table style="width:100%; border-collapse:collapse; border:1px solid var(--border)">
+            <thead style="background:linear-gradient(145deg, var(--indigo-100), var(--purple-100));">
+              <tr>
+                <th style="padding:10px; text-align:left">System</th>
+                <th style="padding:10px; text-align:left">Examples</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:10px"><strong>Cardiopulmonary</strong></td>
+                <td style="padding:10px">Cough, dyspnea, orthopnea, palpitations, dizziness, syncope, chest pain</td>
+              </tr>
+              <tr style="background:var(--indigo-50)">
+                <td style="padding:10px"><strong>Gastrointestinal</strong></td>
+                <td style="padding:10px">Abdominal pain, nausea, vomiting, anorexia, constipation, diarrhea, bleeding</td>
+              </tr>
+              <tr>
+                <td style="padding:10px"><strong>Genitourinary</strong></td>
+                <td style="padding:10px">Dysuria, frequency, urgency, hematuria, pneumaturia</td>
+              </tr>
+              <tr style="background:var(--indigo-50)">
+                <td style="padding:10px"><strong>Obstetric/Gynecologic</strong></td>
+                <td style="padding:10px">Pregnancy, menses, contraception, fertility, STIs, vaginal discharge/bleeding, dyspareunia, surgeries, procedures</td>
+              </tr>
+              <tr>
+                <td style="padding:10px"><strong>Neurologic</strong></td>
+                <td style="padding:10px">Weakness, speech difficulty, concentration, swallowing, imbalance, sensory changes, visual problems, headache</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Interactive table: Warning signs in history -->
+    <section class="fade-in-3" aria-label="Warning signs in history">
+      <div class="section-header">
+        <h2>Warning signs in history</h2>
+        <span class="section-tag">Table 1.5</span>
+      </div>
+
+      <article class="card" aria-labelledby="warning-table">
+        <div class="card-header">
+          <div class="card-icon" aria-hidden="true">
+            <!-- Alert icon -->
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 2l10 18H2L12 2z" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 9v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="17" r="1" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <div id="warning-table" class="card-title">Critical warning signs</div>
+            <div class="card-subtitle">Indicators of serious risk</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <table style="width:100%; border-collapse:collapse; border:1px solid var(--border)">
+            <thead style="background:linear-gradient(145deg, var(--purple-100), var(--indigo-100));">
+              <tr>
+                <th style="padding:10px; text-align:left">#</th>
+                <th style="padding:10px; text-align:left">Warning sign</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:10px">1</td><td style="padding:10px">Sudden onset of symptoms (especially first time)</td></tr>
+              <tr style="background:var(--purple-50)"><td style="padding:10px">2</td><td style="padding:10px">Significant worsening of previously stable symptoms</td></tr>
+              <tr><td style="padding:10px">3</td><td style="padding:10px">True loss or alteration of consciousness</td></tr>
+              <tr style="background:var(--purple-50)"><td style="padding:10px">4</td><td style="padding:10px">Cardiopulmonary symptoms (dyspnea, chest pain/pressure)</td></tr>
+              <tr><td style="padding:10px">5</td><td style="padding:10px">Extremes of age (newborn, elderly)</td></tr>
+              <tr style="background:var(--purple-50)"><td style="padding:10px">6</td><td style="padding:10px">Immune compromise (HIV, AIDS, cancer, diabetes, immunosuppressants)</td></tr>
+              <tr><td style="padding:10px">7</td><td style="padding:10px">Poor historian, including language barriers</td></tr>
+              <tr style="background:var(--purple-50)"><td style="padding:10px">8</td><td style="padding:10px">Repeated clinic/ED visits, especially recent</td></tr>
+              <tr><td style="padding:10px">9</td><td style="padding:10px">Incomplete immunizations</td></tr>
+              <tr style="background:var(--purple-50)"><td style="padding:10px">10</td><td style="padding:10px">Patient signed over at end of shift</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+        <!-- Continuation: Vital signs and physical exam pearls (append before closing tags) -->
+    <section class="fade-in" aria-label="Vital signs">
+      <div class="section-header">
+        <h2>Vital signs</h2>
+        <span class="section-tag">Baseline and reassessment</span>
+      </div>
+
+      <article class="card" aria-labelledby="vitals-overview-title">
+        <div class="card-header">
+          <div class="card-icon" aria-hidden="true">
+            <!-- Pulse icon -->
+            <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Pulse icon">
+              <path d="M3 12h4l2-4 3 8 2-4h7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div id="vitals-overview-title" class="card-title">Obtain, review, and repeat</div>
+            <div class="card-subtitle">Rechecks inform safety and disposition</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="highlight">
+            Recheck vitals during the visit—don’t rely on triage-only values.
+          </p>
+          <ul class="bullets">
+            <li><strong>Policy:</strong> Waiting-room rechecks are wise; abnormal values may still need no immediate action but must be reviewed.</li>
+            <li><strong>Critical rechecks:</strong> HR in ACS/AMI, RR/HR in breathing difficulty, temperature in febrile seizure context.</li>
+            <li><strong>Clinical nuance:</strong> Prioritize rechecking temperature in possible surgical/severe infection over rechecking in a now well-appearing febrile child post antipyretic.</li>
+            <li><strong>Orthostatics:</strong> Time-consuming, unreliable, nonspecific—but can be useful when indicated.</li>
+            <li><strong>Before discharge:</strong> Recheck one complete set of vital signs.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card" aria-labelledby="vitals-table-title">
+        <div class="card-header">
+          <div class="card-icon" aria-hidden="true">
+            <!-- Chart icon -->
+            <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Vitals table icon">
+              <path d="M4 20h16M6 18V8m4 10V4m4 14v-6m4 6v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div id="vitals-table-title" class="card-title">12 vital signs to consider</div>
+            <div class="card-subtitle">Table 1.6</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div style="overflow:auto">
+            <table style="width:100%; border-collapse:collapse; border:1px solid var(--border)">
+              <thead style="background:linear-gradient(145deg, var(--indigo-100), var(--purple-100));">
+                <tr>
+                  <th style="padding:10px; text-align:left">#</th>
+                  <th style="padding:10px; text-align:left">Item</th>
+                  <th style="padding:10px; text-align:left">Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:10px">1</td>
+                  <td style="padding:10px"><strong>General appearance</strong></td>
+                  <td style="padding:10px">Often the most important and underutilized “vital sign.”</td>
+                </tr>
+                <tr style="background:var(--indigo-50)">
+                  <td style="padding:10px">2</td>
+                  <td style="padding:10px"><strong>Temperature</strong></td>
+                  <td style="padding:10px">Consider rectal temperature in newborns/infants and certain elderly or altered patients.</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px">3</td>
+                  <td style="padding:10px"><strong>Heart rate</strong></td>
+                  <td style="padding:10px">Include strength, quality, and regularity.</td>
+                </tr>
+                <tr style="background:var(--indigo-50)">
+                  <td style="padding:10px">4</td>
+                  <td style="padding:10px"><strong>Respiratory rate</strong></td>
+                  <td style="padding:10px">Commonly miscalculated due to multiplication error.</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px">5</td>
+                  <td style="padding:10px"><strong>Blood pressure</strong></td>
+                  <td style="padding:10px">Consider orthostatics (may be falsely negative); measure in both arms or limbs when indicated.</td>
+                </tr>
+                <tr style="background:var(--indigo-50)">
+                  <td style="padding:10px">6</td>
+                  <td style="padding:10px"><strong>Oxygen saturation</strong></td>
+                  <td style="padding:10px">Pulse oximetry.</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px">7</td>
+                  <td style="padding:10px"><strong>Blood sugar</strong></td>
+                  <td style="padding:10px">Bedside glucose for altered LOC, suspected dysglycemia, or when glucose is the only needed test.</td>
+                </tr>
+                <tr style="background:var(--indigo-50)">
+                  <td style="padding:10px">8</td>
+                  <td style="padding:10px"><strong>Pain score</strong></td>
+                  <td style="padding:10px">0–10 or faces scale; repeat after interventions.</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px">9</td>
+                  <td style="padding:10px"><strong>GCS / mental status</strong></td>
+                  <td style="padding:10px">Best eye, verbal, motor; AVPU or mini-mental as alternatives.</td>
+                </tr>
+                <tr style="background:var(--indigo-50)">
+                  <td style="padding:10px">10</td>
+                  <td style="padding:10px"><strong>Visual acuity</strong></td>
+                  <td style="padding:10px">For visual or neurologic complaints.</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px">11</td>
+                  <td style="padding:10px"><strong>ETCO₂</strong></td>
+                  <td style="padding:10px">For intubated patients.</td>
+                </tr>
+                <tr style="background:var(--indigo-50)">
+                  <td style="padding:10px">12</td>
+                  <td style="padding:10px"><strong>Fetal heart tones</strong></td>
+                  <td style="padding:10px">For pregnant patients.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <blockquote class="hint" data-hint="AVPU: Alert, Verbal, Pain, Unresponsive; GCS: Glasgow Coma Scale; ETCO₂: end-tidal carbon dioxide.">Abbreviations: AVPU, GCS, ETCO₂.</blockquote>
+        </div>
+      </article>
+    </section>
+
+    <!-- Physical exam pearls: professional, gentle, sensitive, thorough, thoughtful, efficient -->
+    <section class="fade-in-2" aria-label="Physical examination pearls">
+      <div class="section-header">
+        <h2>Physical examination pearls</h2>
+        <span class="section-tag">Professional presence & technique</span>
+      </div>
+
+      <div class="cards" role="list">
+        <article class="card" role="listitem" aria-labelledby="pearl-professional">
+          <div class="card-header">
+            <div class="card-icon" aria-hidden="true">
+              <!-- Badge icon -->
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 2l6 4v6c0 5-4 8-6 9-2-1-6-4-6-9V6l6-4z" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <div id="pearl-professional" class="card-title">Be professional</div>
+              <div class="card-subtitle">Warmth, respect, and clarity</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <ul class="bullets">
+              <li><strong>Greeting:</strong> Professional introduction; convey kindness and competence.</li>
+              <li><strong>Appearance:</strong> Clean attire, ID badge visible; no food/drinks in exam room.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card" role="listitem" aria-labelledby="pearl-slow">
+          <div class="card-header">
+            <div class="card-icon" aria-hidden="true">
+              <!-- Hourglass icon -->
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M7 4h10v5l-4 3 4 3v5H7v-5l4-3-4-3V4z" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <div id="pearl-slow" class="card-title">Go slowly</div>
+              <div class="card-subtitle">Calm pace, clear speech</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <ul class="bullets">
+              <li><strong>Comfort:</strong> Warm, clean hands; explain glove use as standard practice.</li>
+              <li><strong>Support:</strong> Prefer warm, well-lit rooms; consider chaperones and translators.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card" role="listitem" aria-labelledby="pearl-gentle">
+          <div class="card-header">
+            <div class="card-icon" aria-hidden="true">
+              <!-- Feather icon -->
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M6 18c6-1 10-5 12-12-6 2-10 6-12 12z" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <div id="pearl-gentle" class="card-title">Be gentle</div>
+              <div class="card-subtitle">Minimal pressure, distraction, safety</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <ul class="bullets">
+              <li><strong>Tender areas:</strong> Avoid immediate deep palpation; distract, especially with children.</li>
+              <li><strong>Scope:</strong> Examine joints above/below injury; remove constricting jewelry/clothing.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card" role="listitem" aria-labelledby="pearl-sensitive">
+          <div class="card-header">
+            <div class="card-icon" aria-hidden="true">
+              <!-- Heart-hand icon -->
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 21s-6.5-4.35-8.5-8.4c-2-4.05 1-8.1 5-8.1 2 0 3.5 1.1 3.5 2.5 0-1.4 1.5-2.5 3.5-2.5 4 0 7 4.05 5 8.1C18.5 16.65 12 21 12 21z" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <div id="pearl-sensitive" class="card-title">Be sensitive</div>
+              <div class="card-subtitle">Share findings in real time</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <ul class="bullets">
+              <li><strong>Presence:</strong> Focus on the patient; share normal findings promptly.</li>
+              <li><strong>Context:</strong> Discuss known benign abnormalities without raising anxiety.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card" role="listitem" aria-labelledby="pearl-thorough">
+          <div class="card-header">
+            <div class="card-icon" aria-hidden="true">
+              <!-- Magnifier icon -->
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="10" cy="10" r="6" stroke="currentColor" stroke-width="2"/>
+                <path d="M15 15l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div id="pearl-thorough" class="card-title">Be thorough</div>
+              <div class="card-subtitle">Don’t miss critical clues</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <ul class="bullets">
+              <li><strong>Skin:</strong> Expose relevant areas; look for rashes or bruises that change management.</li>
+              <li><strong>Implicit clues:</strong> Consider patterns suggesting abuse or severe infection.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card" role="listitem" aria-labelledby="pearl-thoughtful">
+          <div class="card-header">
+            <div class="card-icon" aria-hidden="true">
+              <!-- Chat icon -->
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 4h16v12H5l-1 4V4z" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <div id="pearl-thoughtful" class="card-title">Be thoughtful</div>
+              <div class="card-subtitle">Plain language, family engagement</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <ul class="bullets">
+              <li><strong>Clarity:</strong> Avoid jargon; explain terms (e.g., MI as heart attack).</li>
+              <li><strong>Pediatrics:</strong> Involve parents; let children interact with tools and choose exam order.</li>
+              <li><strong>Dignity:</strong> Help with gowns and coverings.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card" role="listitem" aria-labelledby="pearl-efficient">
+          <div class="card-header">
+            <div class="card-icon" aria-hidden="true">
+              <!-- Lightning icon -->
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <div id="pearl-efficient" class="card-title">Be efficient</div>
+              <div class="card-subtitle">Problem-pertinent focus</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <ul class="bullets">
+              <li><strong>Relevance:</strong> Tailor exam to complaint; not every test for every patient.</li>
+              <li><strong>Sequence:</strong> Start where the patient is (e.g., abdomen first if supine) to save time.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    
+
+
+    <!-- Footer -->
+    <footer class="footer" aria-label="Footer navigation">
+      <div class="footer-inner">
+        <nav class="footer-nav" aria-label="Quick links">
+          <a class="footer-link" href="#top">
+            <!-- Home icon -->
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V13H9v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span>Home</span>
+          </a>
+          <a class="footer-link" href="#sections">
+            <!-- Menu icon -->
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Sections menu</span>
+          </a>
+          <a class="footer-link" href="#top">
+            <!-- Arrow up -->
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 19V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Back to top</span>
+          </a>
+        </nav>
+        <div class="footer-brand" aria-label="Footer brand">
+          <div class="tiny-badge" aria-hidden="true">
+            <!-- Small cross icon -->
+            <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Medical cross icon">
+              <rect x="10" y="4" width="4" height="16" rx="2" fill="currentColor"></rect>
+              <rect x="4" y="10" width="16" height="4" rx="2" fill="currentColor"></rect>
+            </svg>
+          </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Enhance details toggle with smooth scroll hint and subtle transition state
+    (function () {
+      const detailsEls = document.querySelectorAll('details');
+      detailsEls.forEach((d) => {
+        d.addEventListener('toggle', () => {
+          if (d.open) {
+            // Add a temporary highlight to draw attention when opened
+            d.style.boxShadow = '0 8px 26px rgba(67, 56, 202, 0.18)';
+            setTimeout(() => {
+              d.style.boxShadow = '';
+            }, 320);
+          }
+        });
+      });
+
+      // Keyboard-friendly hover focus states for cards
+      const cards = document.querySelectorAll('.card');
+      cards.forEach((card) => {
+        card.addEventListener('focusin', () => {
+          card.style.boxShadow = '0 12px 42px rgba(67, 56, 202, 0.24)';
+          card.style.borderColor = 'rgba(99, 102, 241, 0.45)';
+        });
+        card.addEventListener('focusout', () => {
+          card.style.boxShadow = '';
+          card.style.borderColor = '';
+        });
+      });
+
+      // Back to top smooth focus management
+      const backLinks = document.querySelectorAll('a[href="#top"]');
+      backLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const target = document.getElementById('top');
+          if (target) {
+            // Allow default smooth scrolling, then set focus
+            setTimeout(() => {
+              target.setAttribute('tabindex', '-1');
+              target.focus({ preventScroll: true });
+              setTimeout(() => {
+                target.removeAttribute('tabindex');
+              }, 600);
+            }, 250);
+          }
+        });
+      });
+    })();
+  </script>
+  
+</body>
+</html>
